@@ -1,0 +1,157 @@
+:root {
+  --primary:        #4f46e5;
+  --primary-dark:   #3730a3;
+  --primary-light:  #818cf8;
+  --accent:         #06b6d4;
+  --gradient-start: #4f46e5;
+  --gradient-end:   #06b6d4;
+  --hero-start:     #1e1b4b;
+  --hero-end:       #4f46e5;
+  --cta-start:      #4f46e5;
+  --cta-end:        #06b6d4;
+  --card-radius:    1rem;
+  --transition:     0.3s ease;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%) !important;
+}
+
+.navbar-brand { letter-spacing: -0.5px; }
+
+.hero-section {
+  background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+.animate-float  { animation: float 3s ease-in-out infinite; }
+.animate-pulse  { animation: pulse-scale 1.5s ease-in-out infinite; }
+
+.stat-pill { padding: 0.5rem; }
+
+.feature-card { transition: transform var(--transition), box-shadow var(--transition); }
+.feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,.12) !important; }
+
+.feature-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, var(--cta-start), var(--cta-end));
+}
+
+.result-flood {
+  background: linear-gradient(135deg, #dc3545, #c0392b);
+}
+
+.result-safe {
+  background: linear-gradient(135deg, #198754, #0f6b42);
+}
+
+.kpi-card { transition: transform var(--transition); }
+.kpi-card:hover { transform: translateY(-4px); }
+
+.kpi-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer {
+  background: #fff;
+  border-top: 1px solid #e9ecef;
+}
+
+.card { border-radius: var(--card-radius) !important; }
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+  border: none !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary)) !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+.text-primary { color: var(--primary) !important; }
+.bg-primary   { background-color: var(--primary) !important; }
+.bg-primary-subtle { background-color: rgba(79,70,229,0.1) !important; }
+
+.progress { background-color: rgba(255,255,255,0.3); }
+
+.table > :not(caption) > * > * { padding: 0.85rem 0.75rem; }
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #121212;
+  --bs-body-color: #e0e0e0;
+}
+
+[data-bs-theme="dark"] body { background-color: #121212; }
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .footer,
+[data-bs-theme="dark"] .navbar { background-color: #1e1e1e !important; }
+
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .table-light { background-color: #2a2a2a !important; }
+
+[data-bs-theme="dark"] .bg-white { background-color: #1e1e1e !important; }
+
+[data-bs-theme="dark"] .text-muted { color: #aaa !important; }
+
+@media (max-width: 576px) {
+  .hero-section { min-height: 360px; }
+  .display-4 { font-size: 2rem; }
+}

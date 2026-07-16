@@ -1,0 +1,139 @@
+{% extends "layout.html" %}
+{% block title %}Home — Flood Prediction System{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ── -->
+<section class="hero-section d-flex align-items-center">
+  <div class="container text-center text-white py-5">
+    <div class="hero-icon mb-4 animate-float">
+      <i class="bi bi-water display-1"></i>
+    </div>
+    <h1 class="display-4 fw-bold mb-3">Flood Prediction System</h1>
+    <p class="lead mb-4 opacity-90">
+      Machine Learning–powered early warning system that predicts flood likelihood
+      from real-time weather parameters with high accuracy.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('prediction') }}" class="btn btn-light btn-lg px-5 shadow">
+        <i class="bi bi-lightning-fill me-2 text-warning"></i>Predict Now
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg px-5">
+        <i class="bi bi-bar-chart me-2"></i>Dashboard
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats strip ── -->
+<section class="bg-white py-4 shadow-sm">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-4">
+        <div class="stat-pill">
+          <span class="fs-3 fw-bold text-primary">{{ total }}</span>
+          <div class="text-muted small">Total Predictions</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-pill">
+          <span class="fs-3 fw-bold text-danger">{{ flood }}</span>
+          <div class="text-muted small">Flood Alerts</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-pill">
+          <span class="fs-3 fw-bold text-success">{{ safe }}</span>
+          <div class="text-muted small">Safe Predictions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Feature cards ── -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">How It Works</h2>
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center p-4">
+          <div class="feature-icon bg-primary-subtle rounded-circle mx-auto mb-3">
+            <i class="bi bi-cloud-rain fs-2 text-primary"></i>
+          </div>
+          <h5 class="fw-semibold">Input Weather Data</h5>
+          <p class="text-muted small">Enter rainfall, temperature, humidity and cloud visibility parameters.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center p-4">
+          <div class="feature-icon bg-warning-subtle rounded-circle mx-auto mb-3">
+            <i class="bi bi-cpu fs-2 text-warning"></i>
+          </div>
+          <h5 class="fw-semibold">ML Processing</h5>
+          <p class="text-muted small">Our best-performing model analyses patterns from historical flood data.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center p-4">
+          <div class="feature-icon bg-success-subtle rounded-circle mx-auto mb-3">
+            <i class="bi bi-graph-up fs-2 text-success"></i>
+          </div>
+          <h5 class="fw-semibold">Probability Score</h5>
+          <p class="text-muted small">Receive a flood probability percentage with confidence level.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center p-4">
+          <div class="feature-icon bg-danger-subtle rounded-circle mx-auto mb-3">
+            <i class="bi bi-bell fs-2 text-danger"></i>
+          </div>
+          <h5 class="fw-semibold">Early Warning</h5>
+          <p class="text-muted small">Get clear Flood Likely or No Flood verdict to act in advance.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ML Models section ── -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Machine Learning Models</h2>
+    <div class="row g-4 justify-content-center">
+      {% set models = [
+        ("Decision Tree",  "bi-diagram-3",      "primary",  "Fast, interpretable tree-based classifier."),
+        ("Random Forest",  "bi-tree",           "success",  "Ensemble of trees for robust predictions."),
+        ("KNN",            "bi-people",         "warning",  "Distance-based neighbourhood classifier."),
+        ("XGBoost",        "bi-lightning-fill", "danger",   "Gradient boosting — highest accuracy."),
+      ] %}
+      {% for name, icon, color, desc in models %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 text-center p-3">
+          <i class="bi {{ icon }} fs-1 text-{{ color }} mb-2"></i>
+          <h6 class="fw-bold">{{ name }}</h6>
+          <p class="text-muted small mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section py-5 text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Ready to predict a flood?</h2>
+    <p class="lead mb-4 opacity-90">Enter your weather parameters and get an instant prediction.</p>
+    <a href="{{ url_for('prediction') }}" class="btn btn-light btn-lg px-5">
+      <i class="bi bi-lightning-fill me-2 text-warning"></i>Start Prediction
+    </a>
+  </div>
+</section>
+
+{% endblock %}

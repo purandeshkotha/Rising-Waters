@@ -1,0 +1,9 @@
+GET / -> 200
+GET /prediction -> 200
+GET /dashboard -> 200
+GET /about -> 200
+POST /prediction -> 200
+POST /api/predict -> 200 | label=Flood Likely | prob=99.0
+GET /api/stats -> 200 | total=7 flood=4 safe=3
+GET /api/history -> 200 | records=7
+GET /api/download_report -> 200 | content-type=text/csv; charset=utf-8

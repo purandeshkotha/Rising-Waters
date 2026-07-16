@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+{% block title %}About — Flood Prediction System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <i class="bi bi-info-circle-fill display-4 text-primary mb-3 d-block"></i>
+    <h2 class="fw-bold">About This Project</h2>
+    <p class="text-muted lead">Machine Learning Based Flood Prediction System</p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Project Overview -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-book-fill text-primary me-2"></i>Project Overview</h5>
+          <p class="text-muted">
+            This system uses historical weather data to predict flood likelihood using multiple
+            machine learning algorithms. It provides an early-warning interface for disaster
+            preparedness and risk management.
+          </p>
+          <p class="text-muted mb-0">
+            The best-performing model is automatically selected, saved, and served through a
+            responsive Flask web application with real-time prediction and analytics dashboard.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-stack text-success me-2"></i>Technology Stack</h5>
+          <div class="row g-2">
+            {% set stack = [
+              ("Python 3.10+",    "bi-filetype-py",   "primary"),
+              ("Flask",           "bi-server",        "success"),
+              ("Scikit-learn",    "bi-cpu",           "warning"),
+              ("XGBoost",         "bi-lightning",     "danger"),
+              ("Bootstrap 5",     "bi-bootstrap",     "info"),
+              ("Chart.js",        "bi-bar-chart",     "secondary"),
+              ("SQLite",          "bi-database",      "dark"),
+              ("Pandas / NumPy",  "bi-table",         "primary"),
+            ] %}
+            {% for name, icon, color in stack %}
+            <div class="col-6">
+              <div class="d-flex align-items-center gap-2 bg-light rounded-3 p-2">
+                <i class="bi {{ icon }} text-{{ color }}"></i>
+                <span class="small fw-semibold">{{ name }}</span>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ML Algorithms -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-diagram-3-fill text-warning me-2"></i>ML Algorithms</h5>
+          <ul class="list-unstyled mb-0">
+            {% set algos = [
+              ("Decision Tree",  "Simple, interpretable tree-based model. Fast training, prone to overfitting."),
+              ("Random Forest",  "Ensemble of decision trees. Reduces variance via bagging."),
+              ("KNN",            "Classifies based on K nearest neighbours in feature space."),
+              ("XGBoost",        "Gradient boosting framework. Typically achieves highest accuracy."),
+            ] %}
+            {% for name, desc in algos %}
+            <li class="mb-3 d-flex gap-3">
+              <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+              <div>
+                <strong>{{ name }}</strong>
+                <p class="text-muted small mb-0">{{ desc }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-arrow-right-circle-fill text-info me-2"></i>Workflow</h5>
+          <ol class="list-group list-group-numbered list-group-flush">
+            {% for step in [
+              "Load & clean historical flood dataset",
+              "Remove duplicates, handle missing values & outliers",
+              "Feature scaling with StandardScaler",
+              "Train Decision Tree, Random Forest, KNN, XGBoost",
+              "Evaluate with Accuracy, F1, ROC-AUC",
+              "Auto-select & save best model with Pickle",
+              "Serve predictions via Flask REST API",
+              "Display results on responsive Bootstrap UI",
+            ] %}
+            <li class="list-group-item border-0 px-0 py-1 small text-muted">{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i>Input Features</h5>
+          <div class="row g-3">
+            {% set features = [
+              ("Annual Rainfall",    "bi-droplet-fill",      "primary",   "Total yearly precipitation in mm"),
+              ("Cloud Visibility",   "bi-cloud-fill",        "secondary", "Fractional cloud cover (0–1)"),
+              ("June Rainfall",      "bi-calendar-event",    "info",      "June monthly rainfall in mm"),
+              ("July Rainfall",      "bi-calendar-event",    "info",      "July monthly rainfall in mm"),
+              ("August Rainfall",    "bi-calendar-event",    "info",      "August monthly rainfall in mm"),
+              ("September Rainfall", "bi-calendar-event",    "info",      "September monthly rainfall in mm"),
+              ("Temperature",        "bi-thermometer-half",  "danger",    "Ambient temperature in °C"),
+              ("Humidity",           "bi-moisture",          "success",   "Relative humidity percentage"),
+            ] %}
+            {% for name, icon, color, desc in features %}
+            <div class="col-sm-6 col-lg-3">
+              <div class="d-flex gap-2 align-items-start">
+                <i class="bi {{ icon }} text-{{ color }} mt-1"></i>
+                <div>
+                  <div class="fw-semibold small">{{ name }}</div>
+                  <div class="text-muted" style="font-size:.8rem;">{{ desc }}</div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Future Improvements -->
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-rocket-takeoff-fill text-danger me-2"></i>Future Improvements</h5>
+          <div class="row g-2">
+            {% for item in [
+              "Real-time weather API integration (OpenWeatherMap)",
+              "LSTM / Deep Learning time-series model",
+              "Geospatial flood risk mapping",
+              "SMS / Email alert notifications",
+              "Multi-language support",
+              "Mobile app (React Native)",
+              "Ensemble stacking for higher accuracy",
+              "Automated model retraining pipeline",
+            ] %}
+            <div class="col-md-6">
+              <div class="d-flex gap-2 align-items-center">
+                <i class="bi bi-arrow-right text-primary"></i>
+                <span class="small text-muted">{{ item }}</span>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
